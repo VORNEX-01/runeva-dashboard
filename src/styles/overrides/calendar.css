@@ -1,0 +1,144 @@
+/**
+ * FullCalendar v7 theming.
+ *
+ * v7 replaced the semantic v6 class names (.fc-button, .fc-toolbar-title, ...)
+ * with generated ones. The "classic" theme colors are mapped onto the app tokens
+ * through the CSS variables below, and the remaining overrides target the
+ * calendar-* class names passed through the *Class options in CalendarView.tsx.
+ *
+ * The stock palette.css is deliberately not imported - this file replaces it.
+ */
+:root {
+  /* buttons */
+  --fc-classic-button: var(--color-calendarButtonBg);
+  --fc-classic-button-border: var(--color-calendarButtonBorder);
+  --fc-classic-button-strong: var(--color-calendarButtonBgHover);
+  --fc-classic-button-strong-border: var(--color-calendarButtonBorderHover);
+  --fc-classic-button-outline: var(--color-focusVisibleBorder);
+  --fc-classic-button-foreground: var(--color-primaryText);
+
+  /* primary */
+  --fc-classic-primary: var(--color-calendarMainColor);
+  --fc-classic-primary-foreground: var(--color-calendarEventText);
+
+  /* calendar content */
+  --fc-classic-event: var(--color-calendarMainColor);
+  --fc-classic-event-contrast: var(--color-calendarEventText);
+  --fc-classic-background-event: var(--color-calendarMainColor);
+  --fc-classic-background-event-opacity: 15%;
+  --fc-classic-background-event-foreground-opacity: 50%;
+  --fc-classic-highlight: var(--color-calendarHighlightBg);
+  --fc-classic-today: var(--color-calendarTodayBg);
+  --fc-classic-now: var(--color-calendarMainColor);
+
+  /* non-colors */
+  --fc-classic-small-dot-width: 8px;
+  --fc-classic-large-dot-width: 10px;
+
+  /* neutral backgrounds */
+  --fc-classic-background: var(--color-calendarBg);
+  --fc-classic-faint: var(--color-calendarFaintBg);
+  --fc-classic-muted: var(--color-calendarMutedBg);
+  --fc-classic-strong: var(--color-calendarStrongBg);
+
+  /* neutral foregrounds */
+  --fc-classic-foreground: var(--color-primaryText);
+  --fc-classic-faint-foreground: var(--color-secondaryText);
+  --fc-classic-muted-foreground: var(--color-secondaryText);
+
+  /* neutral borders */
+  --fc-classic-border: var(--color-calendarBorder);
+  --fc-classic-strong-border: var(--color-mainBorder);
+}
+
+.calendar {
+  container-type: inline-size;
+}
+
+/**
+ * FullCalendar sizes the view with an inline aspect-ratio. Capping its height
+ * would shrink the width through that ratio, so the ratio is replaced with an
+ * explicit height that keeps the same proportions up to the cap.
+ */
+.calendar > :has(> .calendar-view) {
+  aspect-ratio: auto !important;
+  height: min(calc(100cqi / 1.35), 35rem);
+}
+
+.calendar-header-toolbar button + button {
+  margin-inline-start: -1px;
+}
+
+.calendar-header-toolbar button:hover,
+.calendar-header-toolbar button:focus-visible {
+  position: relative;
+  z-index: 1;
+}
+
+:lang(en) .calendar-header-toolbar button {
+  text-transform: lowercase;
+}
+
+.calendar-list-day-header {
+  background: linear-gradient(
+      var(--color-calendarListDayHeaderBg),
+      var(--color-calendarListDayHeaderBg)
+    )
+    var(--fc-classic-background);
+}
+
+@media (min-width: 48rem) {
+  .calendar > :has(> .calendar-view) {
+    height: min(calc(100cqi / 1.35), 55rem);
+  }
+}
+
+@media (max-width: 768px) {
+  .calendar > :has(> .calendar-view) {
+    height: min(35rem, 100dvh);
+  }
+
+  .calendar-header-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    padding-left: 0;
+    padding-top: 1rem;
+    width: 100%;
+  }
+
+  .calendar-toolbar-section {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+
+  .calendar-today-button {
+    display: none;
+  }
+
+  .calendar-toolbar-title {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .calendar-header-toolbar {
+    max-width: 19.5rem;
+    margin-left: 0;
+  }
+
+  .calendar-toolbar-section {
+    width: 49%;
+  }
+
+  .calendar-list-event {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .calendar-list-event-time {
+    min-width: 100%;
+  }
+}

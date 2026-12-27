@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions and project discussions
+    url: https://github.com/VORNEX-01/runeva-dashboard/discussions
+    about: Ask questions or share ideas about RUNEVA.
+  - name: Security vulnerability
+    url: https://github.com/VORNEX-01/runeva-dashboard/security/advisories/new
+    about: Report a potential security issue privately.

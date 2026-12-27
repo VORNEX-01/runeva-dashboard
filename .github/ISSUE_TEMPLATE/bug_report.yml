@@ -1,0 +1,56 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in RUNEVA
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time to report an issue.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What happened, and what did you expect?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: How can we reproduce this issue?
+      placeholder: |
+        1. Open the dashboard
+        2. Navigate to the affected page
+        3. Describe what happened
+    validations:
+      required: true
+
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Runtime mode
+      description: Are you using standalone sample data or a connected backend?
+      options:
+        - Standalone sample data
+        - Connected backend
+    validations:
+      required: true
+
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: e.g. Chrome 130, Firefox 133, Safari 18
+    validations:
+      required: false
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Add screenshots when they help explain the issue.
+    validations:
+      required: false
+blank_issues_enabled: true
